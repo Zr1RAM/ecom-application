@@ -1,4 +1,4 @@
-package com.app.ecom;
+package com.app.ecom.service;
 
 // import java.time.LocalDateTime;
 // import java.util.ArrayList;
@@ -13,6 +13,9 @@ import org.springframework.stereotype.Service;
 // import org.springframework.web.bind.annotation.ExceptionHandler;
 // import org.springframework.web.bind.annotation.GetMapping;
 // import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import com.app.ecom.model.User;
+import com.app.ecom.respository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
