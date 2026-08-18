@@ -7,6 +7,8 @@ import jakarta.persistence.Id;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Table;
@@ -59,4 +61,24 @@ public class User {
     )
     @Column(name = "email", nullable = false, unique = true, length = 150)
     private String email;
+    @Pattern(
+        regexp = "^\\+?[1-9]\\d{1,14}$", 
+        message = "Phone number must be valid according to E.164 format (e.g., +1234567890)"
+    )
+    @Column(name = "phone", length = 20)
+    private String phone;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false, length = 20)
+    @Builder.Default
+    private UserRole role = UserRole.CUSTOMER;
+
+    /**
+     * Custom setter used by Jackson, Hibernate, and standard Java code.
+     * Overrides Lombok's generated setter to intercept 'null' inputs.
+     */
+    public void setRole(UserRole role) {
+        this.role = (role != null) ? role : UserRole.CUSTOMER;
+    }
+
 }
